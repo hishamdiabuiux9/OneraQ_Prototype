@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>OneraQ Care — Interactive Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Poltawski+Nowy:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --purple:#7B5EA7;
+  --purple-light:#9B7FC7;
+  --purple-soft:rgba(123,94,167,0.08);
+  --purple-border:rgba(123,94,167,0.2);
+  --teal:#00BFA6;
+  --teal-soft:rgba(0,191,166,0.1);
+  --dark:#1A1A2E;
+  --dark2:#2D2D44;
+  --gray:#8892A4;
+  --gray-light:#C4CAD4;
+  --bg:#F8F9FC;
+  --white:#FFFFFF;
+  --red:#FF4757;
+  --orange:#FF8C42;
+  --green:#2ED573;
+  --border:#E8ECF2;
+  --shadow:0 2px 12px rgba(0,0,0,0.07);
+  --shadow-md:0 4px 20px rgba(0,0,0,0.1);
+  --font:'Poppins',sans-serif;
+  --font-logo:'Poltawski Nowy',serif;
+  --ph-w:393px;
+  --ph-h:852px;
+}
+body{
+  font-family:var(--font);
+  background:linear-gradient(135deg,#1A0A2E 0%,#0D0D1A 50%,#0A1520 100%);
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;padding:32px 16px 48px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* PHONE */
+.proto-label{color:rgba(255,255,255,0.35);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px;font-family:var(--font);}
+.phone-wrap{
+  width:var(--ph-w);
+  background:#18181B;
+  border-radius:52px;
+  padding:11px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.1),
+    0 0 0 2.5px rgba(255,255,255,0.04),
+    0 40px 80px rgba(0,0,0,0.8),
+    0 0 80px rgba(123,94,167,0.12);
+  position:relative;
+}
+.phone-wrap::before{content:'';position:absolute;right:-2.5px;top:110px;width:2.5px;height:70px;background:#2A2A2D;border-radius:0 2px 2px 0;}
+.phone-wrap::after{content:'';position:absolute;left:-2.5px;top:90px;width:2.5px;height:44px;background:#2A2A2D;border-radius:2px 0 0 2px;box-shadow:0 62px 0 #2A2A2D,0 116px 0 #2A2A2D;}
+.phone-screen{
+  width:100%;height:var(--ph-h);
+  background:var(--white);
+  border-radius:42px;
+  overflow:hidden;position:relative;
+}
+/* Dynamic Island */
+.dynamic-island{
+  position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:120px;height:34px;background:#000;border-radius:18px;z-index:999;
+  display:flex;align-items:center;justify-content:space-between;padding:0 10px;
+}
+.di-cam{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#1a1a1a,#000);border:1px solid #222;}
+.di-sensor{width:8px;height:8px;border-radius:50%;background:#0a0a0a;}
+/* Status */
+.status{
+  position:absolute;top:0;left:0;right:0;height:54px;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 24px 6px;z-index:998;
+}
+.status-time{font-size:14px;font-weight:700;color:var(--dark);}
+.status-icons{display:flex;gap:5px;align-items:center;}
+.status-icons svg{width:15px;height:15px;}
+.status.light .status-time,.status.light .status-icons svg path,.status.light .status-icons svg rect{color:white;fill:white;stroke:none;}
+
+/* SCREENS */
+.screens{position:absolute;inset:0;width:100%;height:100%;}
+.screen{
+  position:absolute;inset:0;width:100%;height:100%;
+  overflow-y:auto;overflow-x:hidden;display:none;
+  scrollbar-width:none;
+  animation:sIn .3s cubic-bezier(.25,.46,.45,.94) both;
+}
+.screen::-webkit-scrollbar{display:none;}
+.screen.active{display:block;}
+.screen.back{animation:sBack .28s cubic-bezier(.25,.46,.45,.94) both;}
+@keyframes sIn{from{opacity:0;transform:translateX(24px);}to{opacity:1;transform:translateX(0);}}
+@keyframes sBack{from{opacity:0;transform:translateX(-16px);}to{opacity:1;transform:translateX(0);}}
+
+/* CONTENT AREAS */
+.sc{padding-top:54px;min-height:100%;background:var(--white);}
+.sc-gray{padding-top:54px;min-height:100%;background:var(--bg);}
+.sc-dark{min-height:100%;}
+.sc-purple{padding-top:54px;min-height:100%;background:linear-gradient(160deg,#6B4EFF 0%,#9B7FC7 100%);}
+
+/* TOP BAR */
+.top-bar{
+  position:sticky;top:54px;z-index:100;
+  background:var(--white);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 18px;
+  border-bottom:1px solid var(--border);
+}
+.top-bar.gray{background:var(--bg);}
+.back-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--bg);border:none;outline:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:16px;color:var(--dark);
+  transition:background .15s;flex-shrink:0;
+}
+.back-btn:active{background:var(--border);}
+.top-title{font-size:15px;font-weight:600;color:var(--dark);}
+.top-action{width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:sticky;bottom:0;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;align-items:center;
+  padding:8px 0 22px;z-index:200;
+}
+.nav-tab{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  cursor:pointer;padding:4px 16px;border-radius:12px;
+  transition:all .2s;min-width:56px;
+}
+.nav-tab.active .nav-icon{color:var(--purple);}
+.nav-tab.active .nav-lbl{color:var(--purple);font-weight:600;}
+.nav-icon{font-size:20px;color:var(--gray-light);transition:color .2s;}
+.nav-lbl{font-size:10px;color:var(--gray-light);font-weight:500;transition:color .2s;}
+.nav-tab:active{transform:scale(0.9);}
+
+/* COMMON */
+.px{padding:0 18px;}
+.sect{font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.08em;text-transform:uppercase;padding:14px 18px 8px;}
+.card{background:var(--white);border-radius:16px;padding:14px;box-shadow:var(--shadow);margin-bottom:10px;}
+.card-border{background:var(--white);border-radius:16px;padding:14px;border:1px solid var(--border);margin-bottom:10px;}
+
+/* BUTTONS */
+.btn-main{
+  width:100%;padding:15px;
+  background:var(--purple);color:white;
+  border:none;border-radius:14px;
+  font-family:var(--font);font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.btn-main:active{transform:scale(.98);background:var(--purple-light);}
+.btn-outline{
+  width:100%;padding:13px;
+  background:transparent;color:var(--purple);
+  border:1.5px solid var(--purple);border-radius:14px;
+  font-family:var(--font);font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.btn-ghost{
+  width:100%;padding:13px;
+  background:var(--bg);color:var(--dark);
+  border:none;border-radius:14px;
+  font-family:var(--font);font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.btn-sm{
+  padding:8px 16px;border:none;border-radius:100px;
+  font-family:var(--font);font-size:12px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+
+/* INPUTS */
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--gray);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;}
+.inp{
+  width:100%;padding:13px 14px;
+  background:var(--bg);border:1.5px solid transparent;
+  border-radius:12px;font-family:var(--font);font-size:14px;color:var(--dark);
+  outline:none;transition:all .2s;
+}
+.inp:focus{border-color:var(--purple);background:white;box-shadow:0 0 0 3px rgba(123,94,167,.08);}
+.inp::placeholder{color:var(--gray-light);}
+.inp-wrap{position:relative;}
+.inp-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--gray-light);}
+.inp.has-icon{padding-left:38px;}
+
+/* PILLS */
+.pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:11px;font-weight:600;}
+.pill-purple{background:var(--purple-soft);color:var(--purple);}
+.pill-green{background:rgba(46,213,115,.1);color:#1a9e4a;}
+.pill-orange{background:rgba(255,140,66,.1);color:var(--orange);}
+.pill-red{background:rgba(255,71,87,.1);color:var(--red);}
+.pill-gray{background:var(--bg);color:var(--gray);}
+.pill-teal{background:var(--teal-soft);color:var(--teal);}
+
+/* MED ITEM */
+.med-row{
+  display:flex;align-items:center;gap:12px;
+  padding:13px;background:var(--white);border-radius:14px;
+  margin-bottom:8px;box-shadow:var(--shadow);cursor:pointer;
+  transition:all .15s;
+}
+.med-row:active{transform:scale(.99);}
+.med-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.med-ico-purple{background:var(--purple-soft);}
+.med-ico-teal{background:var(--teal-soft);}
+.med-ico-red{background:rgba(255,71,87,.08);}
+.med-name{font-size:14px;font-weight:600;color:var(--dark);}
+.med-dose{font-size:12px;color:var(--gray);margin-top:2px;}
+.med-time{font-size:11px;color:var(--purple);font-weight:600;margin-top:3px;}
+
+/* DIVIDER */
+.hr{height:1px;background:var(--border);margin:0 18px;}
+.hr-full{height:1px;background:var(--border);}
+
+/* SETTING ROW */
+.setting-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;background:var(--white);border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background .15s;
+}
+.setting-row:active{background:var(--bg);}
+.setting-left{display:flex;align-items:center;gap:12px;}
+.setting-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.setting-lbl{font-size:14px;font-weight:500;color:var(--dark);}
+.setting-val{font-size:13px;color:var(--gray);}
+.chevron{font-size:12px;color:var(--gray-light);}
+
+/* TOGGLE */
+.toggle{width:44px;height:26px;background:var(--purple);border-radius:13px;position:relative;cursor:pointer;flex-shrink:0;}
+.toggle::after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;background:white;border-radius:50%;transition:right .2s;}
+.toggle.off{background:var(--border);}
+.toggle.off::after{right:auto;left:3px;}
+
+/* CONTACT CARD */
+.contact-card{
+  background:var(--white);border-radius:16px;
+  padding:16px;box-shadow:var(--shadow);margin-bottom:10px;
+}
+.contact-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:white;flex-shrink:0;}
+.avatar-purple{background:linear-gradient(135deg,var(--purple),var(--purple-light));}
+.avatar-teal{background:linear-gradient(135deg,var(--teal),#00D4BA);}
+.avatar-green{background:linear-gradient(135deg,#2ED573,#1DB954);}
+
+/* PROGRESS RING */
+.ring-wrap{position:relative;width:72px;height:72px;flex-shrink:0;}
+.ring-wrap svg{transform:rotate(-90deg);}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-pct{font-size:16px;font-weight:800;color:var(--purple);line-height:1;}
+.ring-lbl{font-size:8px;color:var(--gray);margin-top:1px;}
+
+/* SCHEDULE ROW */
+.sched-row{display:flex;gap:14px;align-items:flex-start;padding:12px 18px;border-bottom:1px solid var(--border);}
+.sched-time{font-size:12px;font-weight:700;color:var(--purple);min-width:52px;text-align:right;padding-top:2px;}
+.sched-dot{width:10px;height:10px;border-radius:50%;background:var(--purple);flex-shrink:0;margin-top:4px;box-shadow:0 0 0 3px rgba(123,94,167,.15);}
+.sched-dot-done{background:var(--green);box-shadow:0 0 0 3px rgba(46,213,115,.15);}
+.sched-dot-gray{background:var(--border);box-shadow:none;}
+.sched-dot-orange{background:var(--orange);box-shadow:0 0 0 3px rgba(255,140,66,.15);}
+
+/* OTP */
+.otp-box{width:52px;height:60px;border:1.5px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--dark);background:var(--bg);}
+.otp-box.filled{border-color:var(--purple);background:var(--purple-soft);color:var(--purple);}
+
+/* NOTIFICATION DOT */
+.notif-dot-red{width:8px;height:8px;background:var(--red);border-radius:50%;border:1.5px solid white;}
+
+/* HEALTH READING */
+.reading-card{
+  background:var(--white);border-radius:16px;
+  padding:14px;border-left:4px solid var(--purple);
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:8px;box-shadow:var(--shadow);
+}
+.reading-val{font-size:22px;font-weight:800;color:var(--dark);}
+.reading-unit{font-size:12px;color:var(--gray);}
+.reading-date{font-size:11px;color:var(--gray);}
+.reading-status{font-size:11px;font-weight:600;}
+
+/* ONBOARD */
+.ob-visual{height:300px;display:flex;align-items:center;justify-content:center;border-radius:0 0 36px 36px;overflow:hidden;flex-shrink:0;}
+.ob1{background:linear-gradient(160deg,#EEE8FF,#F5F0FF);}
+.ob2{background:linear-gradient(160deg,#E0FFF8,#F0FFF8);}
+.ob3{background:linear-gradient(160px,#E8F4FF,#F0F8FF);}
+.ob4{background:linear-gradient(160deg,#FFF3E0,#FFF8F0);}
+.ob-emoji{font-size:90px;animation:obFloat 3s ease-in-out infinite;}
+@keyframes obFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.ob-dots{display:flex;gap:6px;justify-content:center;margin:20px 0 16px;}
+.ob-dot{width:7px;height:7px;border-radius:50%;background:rgba(123,94,167,.2);transition:all .3s;}
+.ob-dot.on{width:22px;border-radius:4px;background:var(--purple);}
+
+/* SUGGESTIONS doctor card */
+.doctor-card{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px;background:var(--white);border-radius:16px;
+  box-shadow:var(--shadow);margin-bottom:10px;
+}
+.doc-avatar{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+
+/* ALARM PULSE */
+@keyframes alarmPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}box-shadow 0%{box-shadow:0 0 0 0 rgba(123,94,167,.6);}100%{box-shadow:0 0 0 20px rgba(123,94,167,0);}}
+@keyframes ripple{0%{transform:scale(.8);opacity:1;}100%{transform:scale(2);opacity:0;}}
+.alarm-ripple{position:absolute;inset:0;border-radius:50%;background:rgba(123,94,167,.3);animation:ripple 1.5s ease-out infinite;}
+
+/* CAREGIVER STATUS */
+.care-status-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+
+/* WEEKDAY PILLS */
+.week-row{display:flex;justify-content:space-between;padding:0 4px;}
+.week-day{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;}
+.week-lbl{font-size:10px;color:var(--gray);font-weight:600;}
+.week-circle{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.week-done{background:var(--purple);color:white;}
+.week-today{background:rgba(255,140,66,.15);color:var(--orange);}
+.week-upcoming{background:var(--bg);color:var(--gray-light);}
+
+/* LANGUAGE ITEM */
+.lang-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer;
+}
+.lang-item.selected .lang-name{color:var(--purple);font-weight:600;}
+.lang-name{font-size:14px;color:var(--dark);}
+.lang-check{width:20px;height:20px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:700;display:none;}
+.lang-item.selected .lang-check{display:flex;}
+
+/* PERMISSION CARD */
+.perm-card{
+  background:var(--bg);border-radius:14px;padding:14px;
+  display:flex;gap:12px;align-items:center;margin-bottom:10px;
+}
+.perm-ico{width:40px;height:40px;border-radius:12px;background:white;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:var(--shadow);}
+</style>
+</head>
+<body>
+
+<div class="proto-label">OneraQ Care · Interactive Prototype · iPhone 17 Pro Max</div>
+
+<div class="phone-wrap">
+  <div class="phone-screen">
+    <div class="dynamic-island"><div class="di-sensor"></div><div class="di-cam"></div></div>
+    <div class="status" id="statusBar"><span class="status-time" id="clock">9:41</span><div class="status-icons"><svg viewBox="0 0 24 24" fill="none"><path d="M1.5 8.5C5.5 4.5 10.5 2.5 12 2.5s6.5 2 10.5 6l-2 2C17 7 14.5 5.5 12 5.5S7 7 4.5 10.5l-3-2zm3 3C6.5 9 9 7.5 12 7.5s5.5 1.5 7.5 4l-2 2c-1.5-2-3.5-3-5.5-3s-4 1-5.5 3l-3-2zm3 3C9 13 10.5 12 12 12s3 1 4 2.5l-2 2c-.5-.7-1.2-1-2-1s-1.5.3-2 1l-2.5-2z" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="11" rx="2" fill="currentColor"/><path d="M22 11v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+
+    <div class="screens">
+
+<!-- ══ SPLASH ══ -->
+<div class="screen active" id="s-splash">
+<div class="sc-dark" style="background:linear-gradient(160deg,#1A0A2E,#0D0D1A);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <div style="text-align:center;padding:40px;">
+    <div style="width:96px;height:96px;border-radius:28px;background:linear-gradient(135deg,var(--purple),var(--purple-light));display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 20px 60px rgba(123,94,167,.5);">
+      <span style="font-size:48px;">💊</span>
+    </div>
+    <div style="font-family:var(--font-logo);font-size:36px;color:white;letter-spacing:-.01em;margin-bottom:6px;">OneraQ <span style="color:var(--purple-light);">Care</span></div>
+    <div style="font-size:13px;color:rgba(255,255,255,.45);letter-spacing:.05em;">Smart Medication & Care Management</div>
+    <div style="margin-top:48px;width:56px;height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;margin-left:auto;margin-right:auto;">
+      <div style="height:100%;background:var(--purple-light);border-radius:2px;animation:splashLoad 2.5s linear .5s both;"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ LANGUAGE ══ -->
+<div class="screen" id="s-lang">
+<div class="sc" style="height:100%;display:flex;flex-direction:column;">
+  <div style="padding:60px 24px 20px;text-align:center;">
+    <div style="font-size:32px;margin-bottom:12px;">🌐</div>
+    <div style="font-size:20px;font-weight:700;color:var(--dark);margin-bottom:6px;">Select language</div>
+    <div style="font-size:13px;color:var(--gray);">Choose your preferred language</div>
+  </div>
+  <div style="flex:1;overflow-y:auto;">
+    <div class="lang-item selected" onclick="selectLang(this)"><span class="lang-name">Arabic — العربية</span><span class="lang-check">✓</span></div>
+    <div class="lang-item" onclick="selectLang(this)"><span class="lang-name">English</span><span class="lang-check">✓</span></div>
+    <div class="lang-item" onclick="selectLang(this)"><span class="lang-name">Spanish — Español</span><span class="lang-check">✓</span></div>
+    <div class="lang-item" onclick="selectLang(this)"><span class="lang-name">French — Français</span><span class="lang-check">✓</span></div>
+    <div class="lang-item" onclick="selectLang(this)"><span class="lang-name">German — Deutsch</span><span class="lang-check">✓</span></div>
+    <div class="lang-item" onclick="selectLang(this)"><span class="lang-name">Chinese — 中文</span><span class="lang-check">✓</span></div>
+  </div>
+  <div style="padding:16px 20px 32px;">
+    <button class="btn-main" onclick="goTo('s-onboard1')">Continue</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ ONBOARD 1 ══ -->
+<div class="screen" id="s-onboard1">
+<div class="sc" style="height:100%;display:flex;flex-direction:column;">
+  <div class="ob-visual ob1"><span class="ob-emoji">💊</span></div>
+  <div style="flex:1;padding:24px 24px 0;">
+    <div class="ob-dots"><div class="ob-dot on"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+    <div style="font-size:22px;font-weight:800;color:var(--dark);line-height:1.25;margin-bottom:10px;">Never Miss a Dose</div>
+    <div style="font-size:14px;color:var(--gray);line-height:1.7;">Smart reminders that work around your lifestyle. Simple, clear, and always on time.</div>
+  </div>
+  <div style="padding:20px 20px 32px;display:flex;flex-direction:column;gap:10px;">
+    <button class="btn-main" onclick="goTo('s-onboard2')">Continue</button>
+    <button class="btn-ghost" onclick="goTo('s-login')" style="color:var(--gray);font-size:13px;padding:10px;">Skip intro</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ ONBOARD 2 ══ -->
+<div class="screen" id="s-onboard2">
+<div class="sc" style="height:100%;display:flex;flex-direction:column;">
+  <div class="ob-visual ob2"><span class="ob-emoji">🤝</span></div>
+  <div style="flex:1;padding:24px 24px 0;">
+    <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot on"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+    <div style="font-size:22px;font-weight:800;color:var(--dark);line-height:1.25;margin-bottom:10px;">Care Together</div>
+    <div style="font-size:14px;color:var(--gray);line-height:1.7;">Share your medication schedule with family members and caregivers for better support and peace of mind.</div>
+  </div>
+  <div style="padding:20px 20px 32px;display:flex;flex-direction:column;gap:10px;">
+    <button class="btn-main" onclick="goTo('s-onboard3')">Continue</button>
+    <button class="btn-ghost" onclick="goBack()" style="color:var(--gray);font-size:13px;padding:10px;">Back</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ ONBOARD 3 ══ -->
+<div class="screen" id="s-onboard3">
+<div class="sc" style="height:100%;display:flex;flex-direction:column;">
+  <div class="ob-visual ob3"><span class="ob-emoji">🔒</span></div>
+  <div style="flex:1;padding:24px 24px 0;">
+    <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot on"></div><div class="ob-dot"></div></div>
+    <div style="font-size:22px;font-weight:800;color:var(--dark);line-height:1.25;margin-bottom:10px;">Privet & Secret</div>
+    <div style="font-size:14px;color:var(--gray);line-height:1.7;">Your health data is fully encrypted and private. Only you control who can see your medication history.</div>
+  </div>
+  <div style="padding:20px 20px 32px;display:flex;flex-direction:column;gap:10px;">
+    <button class="btn-main" onclick="goTo('s-onboard4')">Continue</button>
+    <button class="btn-ghost" onclick="goBack()" style="color:var(--gray);font-size:13px;padding:10px;">Back</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ ONBOARD 4 — Easy Scheduling ══ -->
+<div class="screen" id="s-onboard4">
+<div class="sc" style="height:100%;display:flex;flex-direction:column;">
+  <div class="ob-visual ob4"><span class="ob-emoji">📅</span></div>
+  <div style="flex:1;padding:24px 24px 0;">
+    <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot on"></div></div>
+    <div style="font-size:22px;font-weight:800;color:var(--dark);line-height:1.25;margin-bottom:10px;">Easy Scheduling</div>
+    <div style="font-size:14px;color:var(--gray);line-height:1.7;">Visual calendar and timeline views make managing complex medication schedules simple and stress-free.</div>
+  </div>
+  <div style="padding:20px 20px 32px;display:flex;flex-direction:column;gap:10px;">
+    <button class="btn-main" onclick="goTo('s-login')">Get Started</button>
+    <button class="btn-ghost" onclick="goBack()" style="color:var(--gray);font-size:13px;padding:10px;">Back</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ LOGIN ══ -->
+<div class="screen" id="s-login">
+<div class="sc" style="height:100%;display:flex;flex-direction:column;padding-left:20px;padding-right:20px;">
+  <div style="text-align:center;padding:16px 0 24px;">
+    <div style="font-family:var(--font-logo);font-size:28px;color:var(--dark);">OneraQ <span style="color:var(--purple);">Care</span></div>
+    <div style="font-size:13px;color:var(--gray);margin-top:4px;">Sign in to manage your medications</div>
+  </div>
+  <div class="field"><label>Email</label><input class="inp" type="email" placeholder="Enter your email"></div>
+  <div class="field"><label>Password</label><input class="inp" type="password" placeholder="Enter your password"></div>
+  <div style="text-align:right;font-size:12px;color:var(--purple);font-weight:600;margin:-8px 0 16px;cursor:pointer;">Forgot password?</div>
+  <button class="btn-main" onclick="goTo('s-role')">log in</button>
+  <div style="display:flex;align-items:center;gap:12px;margin:16px 0;"><div style="flex:1;height:1px;background:var(--border);"></div><span style="font-size:12px;color:var(--gray);">or continue with</span><div style="flex:1;height:1px;background:var(--border);"></div></div>
+  <div style="display:flex;gap:10px;margin-bottom:20px;">
+    <button onclick="toast('Google sign in...')" style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:white;cursor:pointer;font-size:18px;">G</button>
+    <button onclick="toast('Facebook sign in...')" style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:white;cursor:pointer;font-size:18px;">f</button>
+    <button onclick="toast('X sign in...')" style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:white;cursor:pointer;font-size:14px;font-weight:700;">✕</button>
+  </div>
+  <div style="text-align:center;font-size:13px;color:var(--gray);">Don't have an account? <span style="color:var(--purple);font-weight:600;cursor:pointer;" onclick="goTo('s-signup')">Sign up</span></div>
+</div>
+</div>
+
+<!-- ══ SIGNUP ══ -->
+<div class="screen" id="s-signup">
+<div class="sc">
+  <div class="top-bar"><button class="back-btn" onclick="goBack()">←</button><span class="top-title">Sign Up / Create Account</span><div class="top-action"></div></div>
+  <div style="padding:16px 20px;">
+    <div class="field"><label>Full name</label><input class="inp" placeholder="Enter your full name"></div>
+    <div class="field"><label>Email</label><input class="inp" type="email" placeholder="Enter your email"></div>
+    <div class="field"><label>Password</label><input class="inp" type="password" placeholder="Create password"></div>
+    <div class="field"><label>Confirm Password</label><input class="inp" type="password" placeholder="Repeat password"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;"><div style="flex:1;height:1px;background:var(--border);"></div><span style="font-size:12px;color:var(--gray);">or create account with</span><div style="flex:1;height:1px;background:var(--border);"></div></div>
+    <div style="display:flex;gap:10px;margin-bottom:20px;">
+      <button style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:white;cursor:pointer;font-size:18px;">G</button>
+      <button style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:white;cursor:pointer;font-size:18px;">f</button>
+      <button style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:white;cursor:pointer;font-size:14px;font-weight:700;">✕</button>
+    </div>
+    <button class="btn-main" onclick="goTo('s-verify')">Create Account</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ VERIFY ══ -->
+<div class="screen" id="s-verify">
+<div class="sc" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center;">
+  <div style="font-size:56px;margin-bottom:20px;">📱</div>
+  <div style="font-size:20px;font-weight:700;color:var(--dark);margin-bottom:8px;">Verify Your Account</div>
+  <div style="font-size:13px;color:var(--gray);margin-bottom:24px;">Enter the 6-digit code sent to<br><strong style="color:var(--dark);">+20 100 000 0000</strong></div>
+  <div style="display:flex;gap:8px;margin-bottom:24px;">
+    <div class="otp-box filled">8</div><div class="otp-box filled">4</div><div class="otp-box filled">2</div>
+    <div class="otp-box filled">1</div><div class="otp-box filled">9</div><div class="otp-box">_</div>
+  </div>
+  <button class="btn-main" style="width:100%;max-width:280px;" onclick="goTo('s-role')">Verify</button>
+  <div style="margin-top:16px;font-size:13px;color:var(--gray);">Didn't receive the code? <span style="color:var(--purple);font-weight:600;cursor:pointer;" onclick="toast('Code resent!')">Resend Code</span></div>
+</div>
+</div>
+
+<!-- ══ ROLE ══ -->
+<div class="screen" id="s-role">
+<div class="sc" style="height:100%;display:flex;flex-direction:column;">
+  <div style="padding:60px 24px 20px;">
+    <div style="font-size:20px;font-weight:800;color:var(--dark);margin-bottom:6px;">Who are you?</div>
+    <div style="font-size:13px;color:var(--gray);">Select your role to personalize your experience</div>
+  </div>
+  <div style="padding:0 20px;flex:1;">
+    <div onclick="selectRole(this);goTo('s-profile')" style="border:1.5px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;display:flex;gap:14px;align-items:flex-start;transition:all .2s;" class="role-card">
+      <div style="width:44px;height:44px;border-radius:14px;background:var(--purple-soft);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🧑‍💊</div>
+      <div><div style="font-size:15px;font-weight:700;color:var(--dark);">patient</div><div style="font-size:12px;color:var(--gray);margin-top:3px;line-height:1.5;">managing my own medications & health</div></div>
+    </div>
+    <div onclick="selectRole(this);goTo('s-profile')" style="border:1.5px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;display:flex;gap:14px;align-items:flex-start;transition:all .2s;" class="role-card">
+      <div style="width:44px;height:44px;border-radius:14px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👨‍👩‍👧</div>
+      <div><div style="font-size:15px;font-weight:700;color:var(--dark);">Family caregiver</div><div style="font-size:12px;color:var(--gray);margin-top:3px;line-height:1.5;">Supporting a loved one with their care</div></div>
+    </div>
+    <div onclick="selectRole(this);goTo('s-profile')" style="border:1.5px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;display:flex;gap:14px;align-items:flex-start;transition:all .2s;" class="role-card">
+      <div style="width:44px;height:44px;border-radius:14px;background:rgba(255,71,87,.08);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👩‍⚕️</div>
+      <div><div style="font-size:15px;font-weight:700;color:var(--dark);">Professional Caregiver</div><div style="font-size:12px;color:var(--gray);margin-top:3px;line-height:1.5;">Doctor notes or medical professional</div></div>
+    </div>
+    <div style="font-size:11px;color:var(--gray);text-align:center;padding-top:8px;">You can change your role anytime in settings</div>
+  </div>
+  <div style="padding:16px 20px 32px;">
+    <button class="btn-main" onclick="goTo('s-profile')">Continue</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ PROFILE SETUP ══ -->
+<div class="screen" id="s-profile">
+<div class="sc">
+  <div class="top-bar"><div></div><span class="top-title">Complete Profile</span><div class="top-action" style="font-size:12px;color:var(--purple);font-weight:600;cursor:pointer;" onclick="goTo('s-home')">Skip</div></div>
+  <div style="padding:16px 20px;">
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="width:80px;height:80px;border-radius:50%;background:var(--bg);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;cursor:pointer;font-size:32px;" onclick="toast('Upload photo...')">📷</div>
+      <div style="font-size:12px;color:var(--purple);font-weight:600;cursor:pointer;">Upload photo</div>
+    </div>
+    <div class="field"><label>User name</label><input class="inp" placeholder="Ahmed Hassan" value="Ahmed Hassan"></div>
+    <div class="field"><label>phone number</label><input class="inp" type="tel" placeholder="+20 100 000 0000"></div>
+    <div class="field"><label>Links</label><input class="inp" placeholder="behance.net/..."></div>
+    <div class="field"><label>Date of birth</label><input class="inp" type="date" value="1992-03-15"></div>
+    <div style="height:10px;"></div>
+    <button class="btn-main" onclick="goTo('s-permissions')">Save & Continue</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ PERMISSIONS ══ -->
+<div class="screen" id="s-permissions">
+<div class="sc" style="height:100%;display:flex;flex-direction:column;">
+  <div style="padding:60px 24px 16px;">
+    <div style="font-size:20px;font-weight:800;color:var(--dark);margin-bottom:6px;">App Permissions</div>
+    <div style="font-size:13px;color:var(--gray);">Allow these permissions for the best experience</div>
+  </div>
+  <div style="padding:0 20px;flex:1;">
+    <div class="perm-card"><div class="perm-ico">🔔</div><div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--dark);">Notifications</div><div style="font-size:12px;color:var(--gray);margin-top:2px;">Medication reminders & alerts</div></div><div class="toggle"></div></div>
+    <div class="perm-card"><div class="perm-ico">📍</div><div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--dark);">Location</div><div style="font-size:12px;color:var(--gray);margin-top:2px;">Find nearby pharmacies</div></div><div class="toggle off"></div></div>
+    <div class="perm-card"><div class="perm-ico">📷</div><div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--dark);">Camera</div><div style="font-size:12px;color:var(--gray);margin-top:2px;">Scan prescriptions</div></div><div class="toggle"></div></div>
+    <div class="perm-card"><div class="perm-ico">📱</div><div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--dark);">Contacts</div><div style="font-size:12px;color:var(--gray);margin-top:2px;">Invite caregivers easily</div></div><div class="toggle off"></div></div>
+  </div>
+  <div style="padding:16px 20px 32px;">
+    <button class="btn-main" onclick="goTo('s-home')">Continue to App</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ HOME ══ -->
+<div class="screen" id="s-home">
+<div class="sc-gray">
+  <!-- Header -->
+  <div style="background:var(--white);padding:58px 18px 16px;border-bottom:1px solid var(--border);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div>
+        <div style="font-size:13px;color:var(--gray);">Hello,</div>
+        <div style="font-size:18px;font-weight:800;color:var(--dark);">Ahmed Hassan</div>
+      </div>
+      <div style="position:relative;cursor:pointer;" onclick="goTo('s-notif')">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;">🔔</div>
+        <div class="notif-dot-red" style="position:absolute;top:4px;right:4px;"></div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:10px;">Let's check our medications Today</div>
+    <!-- Progress card -->
+    <div style="background:linear-gradient(135deg,var(--purple),var(--purple-light));border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:4px;">Today's Progress</div>
+        <div style="font-size:15px;font-weight:700;color:white;">Medications taken</div>
+        <div style="font-size:24px;font-weight:800;color:white;margin-top:2px;">2<span style="font-size:14px;font-weight:400;opacity:.7;">\4</span></div>
+        <div style="height:6px;background:rgba(255,255,255,.25);border-radius:3px;width:140px;margin-top:8px;overflow:hidden;">
+          <div style="height:100%;width:50%;background:white;border-radius:3px;"></div>
+        </div>
+      </div>
+      <div class="ring-wrap">
+        <svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="28" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="6"/><circle cx="36" cy="36" r="28" fill="none" stroke="white" stroke-width="6" stroke-dasharray="175.9" stroke-dashoffset="88" stroke-linecap="round"/></svg>
+        <div class="ring-center"><span class="ring-pct" style="color:white;">50%</span><span class="ring-lbl" style="color:rgba(255,255,255,.6);">done</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- Quick Actions -->
+  <div style="background:var(--white);margin:10px 0 0;padding:14px 18px;">
+    <div style="font-size:14px;font-weight:700;color:var(--dark);margin-bottom:12px;">Quick Action</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+      <div onclick="goTo('s-addmed')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;">
+        <div style="width:52px;height:52px;border-radius:16px;background:var(--purple-soft);border:1px solid var(--purple-border);display:flex;align-items:center;justify-content:center;font-size:22px;">➕</div>
+        <div style="font-size:10px;font-weight:600;color:var(--dark);text-align:center;">add medicine</div>
+      </div>
+      <div onclick="goTo('s-health')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;">
+        <div style="width:52px;height:52px;border-radius:16px;background:rgba(123,94,167,.06);border:1px solid rgba(123,94,167,.1);display:flex;align-items:center;justify-content:center;font-size:22px;">📊</div>
+        <div style="font-size:10px;font-weight:600;color:var(--dark);text-align:center;">Log Health</div>
+      </div>
+      <div onclick="toast('✅ Marked as Taken!')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;">
+        <div style="width:52px;height:52px;border-radius:16px;background:rgba(46,213,115,.08);border:1px solid rgba(46,213,115,.2);display:flex;align-items:center;justify-content:center;font-size:22px;">✅</div>
+        <div style="font-size:10px;font-weight:600;color:var(--dark);text-align:center;">Mark Taken</div>
+      </div>
+      <div onclick="goTo('s-schedule')" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;">
+        <div style="width:52px;height:52px;border-radius:16px;background:rgba(255,140,66,.08);border:1px solid rgba(255,140,66,.2);display:flex;align-items:center;justify-content:center;font-size:22px;">📅</div>
+        <div style="font-size:10px;font-weight:600;color:var(--dark);text-align:center;">Schedule</div>
+      </div>
+    </div>
+  </div>
+  <!-- Health Summary -->
+  <div style="background:var(--white);margin:10px 0 0;padding:14px 18px;">
+    <div style="font-size:14px;font-weight:700;color:var(--dark);margin-bottom:12px;">Health Summary</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div onclick="goTo('s-health')" style="background:var(--bg);border-radius:14px;padding:12px;cursor:pointer;">
+        <div style="font-size:10px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">Blood Pressure</div>
+        <div style="font-size:20px;font-weight:800;color:var(--dark);">120<span style="font-size:13px;font-weight:400;color:var(--gray);">/80</span></div>
+        <div style="font-size:11px;color:var(--green);font-weight:600;margin-top:4px;">↔ Normal</div>
+      </div>
+      <div onclick="goTo('s-health')" style="background:var(--bg);border-radius:14px;padding:12px;cursor:pointer;">
+        <div style="font-size:10px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">Heart Rate</div>
+        <div style="font-size:20px;font-weight:800;color:var(--dark);">72<span style="font-size:13px;font-weight:400;color:var(--gray);"> bpm</span></div>
+        <div style="font-size:11px;color:var(--green);font-weight:600;margin-top:4px;">↔ Normal</div>
+      </div>
+    </div>
+  </div>
+  <!-- Today Schedule -->
+  <div style="background:var(--white);margin:10px 0 0;padding:14px 18px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <div style="font-size:14px;font-weight:700;color:var(--dark);">Today's Schedule</div>
+      <span style="font-size:12px;color:var(--purple);font-weight:600;cursor:pointer;" onclick="goTo('s-schedule')">View all</span>
+    </div>
+    <div class="sched-row"><span class="sched-time">08:00</span><div class="sched-dot sched-dot-done"></div><div><div style="font-size:13px;font-weight:600;color:var(--dark);">Lisinopril</div><div style="font-size:11px;color:var(--gray);">10mg <span class="pill-green pill" style="font-size:10px;">✓ Taken</span></div></div></div>
+    <div class="sched-row"><span class="sched-time">09:00</span><div class="sched-dot sched-dot-orange"></div><div><div style="font-size:13px;font-weight:600;color:var(--dark);">Metformin</div><div style="font-size:11px;color:var(--gray);">500mg <span class="pill-orange pill" style="font-size:10px;">⏰ Due now</span></div></div></div>
+    <div class="sched-row"><span class="sched-time">14:00</span><div class="sched-dot sched-dot-gray"></div><div><div style="font-size:13px;font-weight:600;color:var(--dark);">Metformin</div><div style="font-size:11px;color:var(--gray);">500mg <span class="pill-gray pill" style="font-size:10px;">Upcoming</span></div></div></div>
+    <div class="sched-row" style="border:none;"><span class="sched-time">21:00</span><div class="sched-dot sched-dot-gray"></div><div><div style="font-size:13px;font-weight:600;color:var(--dark);">Vitamin D3</div><div style="font-size:11px;color:var(--gray);">1000IU <span class="pill-gray pill" style="font-size:10px;">Upcoming</span></div></div></div>
+  </div>
+  <div style="height:80px;"></div>
+  <div class="bottom-nav">
+    <div class="nav-tab active" onclick="goTo('s-home')"><div class="nav-icon">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-tab" onclick="goTo('s-meds')"><div class="nav-icon">💊</div><div class="nav-lbl">Meds</div></div>
+    <div class="nav-tab" onclick="goTo('s-schedule')"><div class="nav-icon">📅</div><div class="nav-lbl">Schedule</div></div>
+    <div class="nav-tab" onclick="goTo('s-suggestions')"><div class="nav-icon">💡</div><div class="nav-lbl">Suggest</div></div>
+    <div class="nav-tab" onclick="goTo('s-settings')"><div class="nav-icon">⚙️</div><div class="nav-lbl">Settings</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ MY MEDICATIONS ══ -->
+<div class="screen" id="s-meds">
+<div class="sc-gray">
+  <div class="top-bar gray"><button class="back-btn" onclick="goBack()">←</button><span class="top-title">My Medications</span><div class="top-action" onclick="goTo('s-addmed')" style="font-size:22px;color:var(--purple);">＋</div></div>
+  <div style="padding:12px 18px 8px;">
+    <div class="inp-wrap"><span class="inp-icon">🔍</span><input class="inp has-icon" placeholder="Search for a medication..."></div>
+  </div>
+  <div style="padding:0 18px 6px;display:flex;gap:8px;overflow-x:auto;">
+    <span class="pill pill-purple" style="cursor:pointer;white-space:nowrap;">All (4)</span>
+    <span class="pill pill-gray" style="cursor:pointer;white-space:nowrap;">Saved Medications</span>
+    <span class="pill pill-gray" style="cursor:pointer;white-space:nowrap;">All Medications</span>
+  </div>
+  <div style="padding:0 18px;">
+    <div style="font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.08em;text-transform:uppercase;padding:10px 0 6px;">Saved Medications</div>
+    <div class="med-row" onclick="goTo('s-medinfo')">
+      <div class="med-ico med-ico-purple">💊</div>
+      <div style="flex:1;"><div class="med-name">Aspirin</div><div class="med-dose">100mg · Once daily</div></div>
+      <span class="pill pill-green">Active</span>
+    </div>
+    <div style="font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.08em;text-transform:uppercase;padding:10px 0 6px;">All Medications</div>
+    <div class="med-row" onclick="goTo('s-medinfo')">
+      <div class="med-ico med-ico-purple">💊</div>
+      <div style="flex:1;"><div class="med-name">Metformin</div><div class="med-dose">500mg · Twice daily</div></div>
+      <span class="pill pill-green">Active</span>
+    </div>
+    <div class="med-row" onclick="goTo('s-medinfo')">
+      <div class="med-ico med-ico-teal">🟡</div>
+      <div style="flex:1;"><div class="med-name">Lisinopril</div><div class="med-dose">10mg · Once daily</div></div>
+      <span class="pill pill-green">Active</span>
+    </div>
+    <div class="med-row" onclick="goTo('s-medinfo')">
+      <div class="med-ico" style="background:rgba(255,140,66,.08);">🟠</div>
+      <div style="flex:1;"><div class="med-name">Vitamin D3</div><div class="med-dose">1000IU · Once daily</div></div>
+      <span class="pill pill-orange">Low Stock</span>
+    </div>
+  </div>
+  <div style="padding:14px 18px;margin-bottom:16px;"><button class="btn-main" onclick="goTo('s-addmed')">Add New Medication</button></div>
+  <div class="bottom-nav">
+    <div class="nav-tab" onclick="goTo('s-home')"><div class="nav-icon">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-tab active" onclick="goTo('s-meds')"><div class="nav-icon">💊</div><div class="nav-lbl">Meds</div></div>
+    <div class="nav-tab" onclick="goTo('s-schedule')"><div class="nav-icon">📅</div><div class="nav-lbl">Schedule</div></div>
+    <div class="nav-tab" onclick="goTo('s-suggestions')"><div class="nav-icon">💡</div><div class="nav-lbl">Suggest</div></div>
+    <div class="nav-tab" onclick="goTo('s-settings')"><div class="nav-icon">⚙️</div><div class="nav-lbl">Settings</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ MED INFO ══ -->
+<div class="screen" id="s-medinfo">
+<div class="sc">
+  <div style="background:var(--bg);padding:58px 18px 16px;border-bottom:1px solid var(--border);">
+    <button class="back-btn" onclick="goBack()" style="margin-bottom:14px;">←</button>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div style="width:56px;height:56px;border-radius:18px;background:var(--purple-soft);display:flex;align-items:center;justify-content:center;font-size:26px;">💊</div>
+      <div>
+        <div style="font-size:20px;font-weight:800;color:var(--dark);">Metformin</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:2px;">Biguanide · Antidiabetic Agent</div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:16px 18px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;">
+      <div style="background:var(--bg);border-radius:12px;padding:12px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--purple);">500mg</div><div style="font-size:10px;color:var(--gray);margin-top:3px;">Dosage</div></div>
+      <div style="background:var(--bg);border-radius:12px;padding:12px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--purple);">2×</div><div style="font-size:10px;color:var(--gray);margin-top:3px;">Daily</div></div>
+      <div style="background:var(--bg);border-radius:12px;padding:12px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--green);">28</div><div style="font-size:10px;color:var(--gray);margin-top:3px;">Doses left</div></div>
+    </div>
+    <div class="card-border" style="margin-bottom:12px;">
+      <div style="font-size:11px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">Dosage Information</div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;color:var(--gray);">Image</span><span style="font-size:13px;font-weight:500;color:var(--dark);">Tablet</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;color:var(--gray);">Frequency</span><span style="font-size:13px;font-weight:500;color:var(--dark);">Twice daily</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;color:var(--gray);">Category</span><span style="font-size:13px;font-weight:500;color:var(--dark);">Diabetes</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;color:var(--gray);">Prescribed by</span><span style="font-size:13px;font-weight:500;color:var(--dark);">Dr. Michael Chen</span></div>
+      <div style="padding:8px 0;"><span style="font-size:13px;color:var(--gray);">Instructions</span><div style="font-size:13px;font-weight:500;color:var(--dark);margin-top:4px;">Take with meals with food</div></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:60px;">
+      <button class="btn-outline" onclick="goTo('s-addmed')" style="font-size:13px;">✏ Edit</button>
+      <button style="flex:1;padding:13px;background:rgba(255,71,87,.08);border:1.5px solid rgba(255,71,87,.3);border-radius:14px;color:var(--red);font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;">🗑 Delete</button>
+    </div>
+    <div style="position:sticky;bottom:0;background:white;padding:12px 0 24px;">
+      <button class="btn-main" onclick="toast('✅ Marked as taken!')">Mark as Taken</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ ADD MEDICATION ══ -->
+<div class="screen" id="s-addmed">
+<div class="sc">
+  <div class="top-bar"><button class="back-btn" onclick="goBack()">←</button><span class="top-title">Add Medication</span><div class="top-action"></div></div>
+  <div style="padding:14px 18px;">
+    <div style="background:var(--bg);border-radius:14px;padding:14px;margin-bottom:16px;text-align:center;cursor:pointer;border:1.5px dashed var(--border);" onclick="toast('Scan prescription...')">
+      <div style="font-size:24px;margin-bottom:6px;">📷</div>
+      <div style="font-size:13px;font-weight:600;color:var(--purple);">Scan Prescription</div>
+      <div style="font-size:11px;color:var(--gray);margin-top:2px;">Auto-fill from photo</div>
+    </div>
+    <div style="font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">Basic Information</div>
+    <div class="field"><label>Medication Name</label><input class="inp" placeholder="e.g. Metformin"></div>
+    <div class="field"><label>Dosage</label><input class="inp" placeholder="e.g. 500mg"></div>
+    <div class="field"><label>Frequency</label><select class="inp"><option>Once daily</option><option selected>Twice daily</option><option>Three times daily</option><option>As needed</option></select></div>
+    <div class="field"><label>Category</label><input class="inp" placeholder="e.g. Diabetes"></div>
+    <div class="field"><label>Prescribed by</label><input class="inp" placeholder="Dr. Name"></div>
+    <div style="font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.08em;text-transform:uppercase;margin:14px 0 10px;">Schedule</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+      <div style="width:36px;height:36px;border-radius:12px;background:var(--purple);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;">⏰</div>
+      <input class="inp" type="time" value="09:00" style="flex:1;">
+      <span style="font-size:12px;color:var(--purple);font-weight:600;cursor:pointer;">+ Add Time</span>
+    </div>
+    <div class="field"><label>Start Date</label><input class="inp" type="date" value="2025-04-25"></div>
+    <div class="field"><label>Instructions & Note</label><textarea class="inp" style="height:80px;resize:none;" placeholder="e.g. Take with food..."></textarea></div>
+    <div style="display:flex;gap:10px;padding-bottom:24px;margin-top:8px;">
+      <button class="btn-ghost" onclick="goBack()" style="flex:0 0 100px;">Cancel</button>
+      <button class="btn-main" onclick="toast('✅ Medication added!');goTo('s-meds')">Add Medication</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ SCHEDULE ══ -->
+<div class="screen" id="s-schedule">
+<div class="sc-gray">
+  <div class="top-bar gray"><button class="back-btn" onclick="goBack()">←</button><span class="top-title">Schedule</span><div class="top-action" style="font-size:18px;">📅</div></div>
+  <!-- Toggle -->
+  <div style="padding:10px 18px;display:flex;gap:0;background:var(--white);border-bottom:1px solid var(--border);">
+    <div style="flex:1;padding:8px;text-align:center;background:var(--bg);border-radius:10px 0 0 10px;font-size:13px;font-weight:500;color:var(--gray);cursor:pointer;">Day view</div>
+    <div style="flex:1;padding:8px;text-align:center;background:var(--purple);border-radius:0 10px 10px 0;font-size:13px;font-weight:600;color:white;cursor:pointer;">Week View</div>
+  </div>
+  <!-- Week days -->
+  <div style="background:var(--white);padding:12px 18px;border-bottom:1px solid var(--border);">
+    <div style="font-size:13px;font-weight:600;color:var(--dark);margin-bottom:10px;">Friday, February 21</div>
+    <div class="week-row">
+      <div class="week-day"><div class="week-lbl">Mo</div><div class="week-circle week-done">✓</div></div>
+      <div class="week-day"><div class="week-lbl">Tu</div><div class="week-circle week-done">✓</div></div>
+      <div class="week-day"><div class="week-lbl">We</div><div class="week-circle week-done">✓</div></div>
+      <div class="week-day"><div class="week-lbl">Th</div><div class="week-circle week-done">✓</div></div>
+      <div class="week-day"><div class="week-lbl">Fr</div><div class="week-circle week-today">⏰</div></div>
+      <div class="week-day"><div class="week-lbl">Sa</div><div class="week-circle week-upcoming"></div></div>
+      <div class="week-day"><div class="week-lbl">Su</div><div class="week-circle week-upcoming"></div></div>
+    </div>
+    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:12px;color:var(--gray);">Today's Schedule</span>
+      <span style="font-size:20px;font-weight:800;color:var(--purple);">2 <span style="font-size:12px;font-weight:400;color:var(--gray);">of 4 taken</span></span>
+    </div>
+  </div>
+  <!-- Pending -->
+  <div class="sect" style="margin-top:6px;">Pending (2)</div>
+  <div style="padding:0 18px;">
+    <div class="med-row" onclick="goTo('s-alarm')"><div class="med-ico med-ico-purple">💊</div><div style="flex:1;"><div class="med-name">Metformin</div><div class="med-dose">500mg · 9:00 AM</div></div><span class="pill pill-orange">Due</span></div>
+    <div class="med-row"><div class="med-ico" style="background:rgba(46,213,115,.08);">🟢</div><div style="flex:1;"><div class="med-name">Lisinopril</div><div class="med-dose">10mg · 2:00 PM</div></div><span class="pill pill-gray">Later</span></div>
+  </div>
+  <!-- Completed -->
+  <div class="sect">Completed (2)</div>
+  <div style="padding:0 18px 80px;">
+    <div class="med-row"><div class="med-ico med-ico-purple">💊</div><div style="flex:1;"><div class="med-name">Aspirin</div><div class="med-dose">100mg · 8:00 AM</div></div><span class="pill pill-green">✓ Done</span></div>
+    <div class="med-row"><div class="med-ico" style="background:rgba(255,140,66,.08);">🟠</div><div style="flex:1;"><div class="med-name">Vitamin D3</div><div class="med-dose">1000IU · 8:00 AM</div></div><span class="pill pill-green">✓ Done</span></div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-tab" onclick="goTo('s-home')"><div class="nav-icon">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-tab" onclick="goTo('s-meds')"><div class="nav-icon">💊</div><div class="nav-lbl">Meds</div></div>
+    <div class="nav-tab active" onclick="goTo('s-schedule')"><div class="nav-icon">📅</div><div class="nav-lbl">Schedule</div></div>
+    <div class="nav-tab" onclick="goTo('s-suggestions')"><div class="nav-icon">💡</div><div class="nav-lbl">Suggest</div></div>
+    <div class="nav-tab" onclick="goTo('s-settings')"><div class="nav-icon">⚙️</div><div class="nav-lbl">Settings</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ NOTIFICATIONS ══ -->
+<div class="screen" id="s-notif">
+<div class="sc">
+  <div class="top-bar"><button class="back-btn" onclick="goBack()">←</button><span class="top-title">Notifications</span><div class="top-action" style="font-size:12px;color:var(--purple);font-weight:600;cursor:pointer;" onclick="toast('All cleared!')">Clear all</div></div>
+  <div style="padding:8px 0;">
+    <div style="padding:12px 18px;font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.08em;text-transform:uppercase;">TODAY</div>
+    <div style="display:flex;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);cursor:pointer;" onclick="goTo('s-reminder')">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--purple);flex-shrink:0;margin-top:4px;"></div>
+      <div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--dark);">Medication Due 💊</div><div style="font-size:12px;color:var(--gray);margin-top:3px;line-height:1.5;">Time to take Metformin 500mg. Take with food.</div><div style="font-size:11px;color:var(--purple);font-weight:600;margin-top:6px;">9:00 AM · Just now</div></div>
+    </div>
+    <div style="display:flex;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);cursor:pointer;">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0;margin-top:4px;"></div>
+      <div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--dark);">Aspirin Taken ✅</div><div style="font-size:12px;color:var(--gray);margin-top:3px;line-height:1.5;">Great job! Aspirin 100mg has been marked as taken.</div><div style="font-size:11px;color:var(--gray);font-weight:500;margin-top:6px;">8:03 AM</div></div>
+    </div>
+    <div style="display:flex;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);cursor:pointer;">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:4px;"></div>
+      <div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--dark);">Low Stock Alert ⚠️</div><div style="font-size:12px;color:var(--gray);margin-top:3px;line-height:1.5;">Vitamin D3 is running low — 3 doses left.</div><div style="font-size:11px;color:var(--gray);font-weight:500;margin-top:6px;">7:00 AM</div></div>
+    </div>
+    <div style="padding:12px 18px;font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.08em;text-transform:uppercase;">YESTERDAY</div>
+    <div style="display:flex;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);cursor:pointer;opacity:.6;">
+      <div style="width:10px;height:10px;border-radius:50%;border:2px solid var(--gray-light);flex-shrink:0;margin-top:4px;"></div>
+      <div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--gray);">Caregiver Check ❤️</div><div style="font-size:12px;color:var(--gray);margin-top:3px;">Sara Mahmoud checked your medication status.</div><div style="font-size:11px;color:var(--gray);font-weight:500;margin-top:6px;">3:00 PM · Yesterday</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ SUGGESTIONS ══ -->
+<div class="screen" id="s-suggestions">
+<div class="sc-gray">
+  <div class="top-bar gray"><button class="back-btn" onclick="goBack()">←</button><span class="top-title">Suggestions</span><div class="top-action" style="font-size:18px;">✨</div></div>
+  <div style="padding:12px 18px;"><div class="inp-wrap"><span class="inp-icon">🔍</span><input class="inp has-icon" placeholder="Search for Medications..."></div></div>
+  <div style="padding:0 18px 80px;">
+    <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:10px;">Suggestions</div>
+    <!-- Doctor cards -->
+    <div class="doctor-card">
+      <div class="doc-avatar" style="background:rgba(123,94,167,.1);">👨‍⚕️</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;color:var(--dark);">Dr. Jade</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:3px;line-height:1.5;">Stay hydrated — Metformin works better with 8 glasses of water daily.</div>
+        <div style="margin-top:8px;display:flex;gap:8px;">
+          <button onclick="toast('Following Dr. Jade...')" class="btn-sm" style="background:var(--purple-soft);color:var(--purple);border:none;">+ Follow</button>
+        </div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doc-avatar" style="background:var(--teal-soft);">👩‍⚕️</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;color:var(--dark);">Dr. Joseph</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:3px;line-height:1.5;">Morning exercise can improve how well your diabetes medication works. Try 30 mins daily.</div>
+        <div style="margin-top:8px;"><button onclick="toast('Following Dr. Joseph...')" class="btn-sm" style="background:var(--teal-soft);color:var(--teal);border:none;">+ Follow</button></div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doc-avatar" style="background:rgba(255,140,66,.1);">👨‍⚕️</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;color:var(--dark);">Dr. Jacob</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:3px;line-height:1.5;">Your Vitamin D3 is low. Consider refilling before May 15th to avoid missing doses.</div>
+        <div style="margin-top:8px;"><button onclick="toast('Refill reminder set!')" class="btn-sm" style="background:rgba(255,140,66,.1);color:var(--orange);border:none;">Set Refill Reminder</button></div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doc-avatar" style="background:rgba(255,71,87,.08);">👩‍⚕️</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;color:var(--dark);">Dr. Diead</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:3px;line-height:1.5;">Blood pressure readings look good this week. Keep monitoring and maintaining your routine.</div>
+        <div style="margin-top:8px;"><button onclick="toast('Following Dr. Diead...')" class="btn-sm" style="background:rgba(255,71,87,.08);color:var(--red);border:none;">+ Follow</button></div>
+      </div>
+    </div>
+    <!-- Invite caregiver -->
+    <div style="background:linear-gradient(135deg,rgba(123,94,167,.08),rgba(0,191,166,.06));border:1px solid var(--purple-border);border-radius:16px;padding:16px;margin-top:6px;text-align:center;cursor:pointer;" onclick="goTo('s-add-caregiver')">
+      <div style="font-size:22px;margin-bottom:8px;">👥</div>
+      <div style="font-size:14px;font-weight:700;color:var(--dark);margin-bottom:4px;">Invite a Caregiver</div>
+      <div style="font-size:12px;color:var(--gray);margin-bottom:10px;">Share your schedule with a family member or nurse</div>
+      <button class="btn-sm" style="background:var(--purple);color:white;border:none;padding:8px 20px;">Invite Now</button>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-tab" onclick="goTo('s-home')"><div class="nav-icon">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-tab" onclick="goTo('s-meds')"><div class="nav-icon">💊</div><div class="nav-lbl">Meds</div></div>
+    <div class="nav-tab" onclick="goTo('s-schedule')"><div class="nav-icon">📅</div><div class="nav-lbl">Schedule</div></div>
+    <div class="nav-tab active" onclick="goTo('s-suggestions')"><div class="nav-icon">💡</div><div class="nav-lbl">Suggest</div></div>
+    <div class="nav-tab" onclick="goTo('s-settings')"><div class="nav-icon">⚙️</div><div class="nav-lbl">Settings</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ ADD CAREGIVER ══ -->
+<div class="screen" id="s-add-caregiver">
+<div class="sc">
+  <div class="top-bar"><button class="back-btn" onclick="goBack()">←</button><span class="top-title">Add Caregiver</span><div class="top-action"></div></div>
+  <div style="padding:16px 18px;">
+    <div style="font-size:14px;font-weight:700;color:var(--dark);margin-bottom:4px;">Invite a caregiver</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:20px;">They will be able to monitor your medication schedule and receive alerts.</div>
+    <div class="field"><label>Full Name</label><input class="inp" placeholder="Sara Mahmoud"></div>
+    <div class="field"><label>Phone or Email</label><input class="inp" placeholder="+20 100 000 0000 or email"></div>
+    <div class="field"><label>Relationship</label>
+      <select class="inp">
+        <option>Select Relationship</option>
+        <option>Parent</option><option>Child</option><option>Spouse</option>
+        <option>Sibling</option><option>Nurse / Doctor</option><option>Friend</option>
+      </select>
+    </div>
+    <div class="field"><label>Permission Level</label></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+      <div style="border:1.5px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;" onclick="selectPerm(this)">
+        <div style="font-size:13px;font-weight:600;color:var(--dark);">View only</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:3px;">Can see your medications & schedule</div>
+      </div>
+      <div style="border:1.5px solid var(--purple);border-radius:12px;padding:14px;cursor:pointer;background:var(--purple-soft);" onclick="selectPerm(this)">
+        <div style="font-size:13px;font-weight:600;color:var(--purple);">Edit Medications ✓</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:3px;">Can add or edit your medications</div>
+      </div>
+      <div style="border:1.5px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;" onclick="selectPerm(this)">
+        <div style="font-size:13px;font-weight:600;color:var(--dark);">Full Access</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:3px;">Complete control over your medications & schedule</div>
+      </div>
+    </div>
+    <button class="btn-main" onclick="toast('✅ Invitation sent to Sara!');goTo('s-caregiver-list')">Send Invitation</button>
+    <button class="btn-ghost" style="margin-top:10px;" onclick="goBack()">Cancel</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ CAREGIVER LIST ══ -->
+<div class="screen" id="s-caregiver-list">
+<div class="sc-gray">
+  <div class="top-bar gray"><button class="back-btn" onclick="goBack()">←</button><span class="top-title">My Caregivers</span><div class="top-action" style="font-size:22px;color:var(--purple);" onclick="goTo('s-add-caregiver')">＋</div></div>
+  <div style="padding:12px 18px;">
+    <div style="font-size:12px;color:var(--gray);margin-bottom:14px;">People who can monitor your medication schedule</div>
+    <!-- Active caregivers -->
+    <div class="contact-card">
+      <div class="contact-header">
+        <div class="avatar avatar-teal">SM</div>
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:700;color:var(--dark);">Sara Mahmoud</div>
+          <div style="font-size:12px;color:var(--gray);">Daughter · Edit Medications</div>
+        </div>
+        <span class="pill pill-green" style="font-size:10px;">Active</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button onclick="goTo('s-caregiver-chat')" class="btn-sm" style="background:var(--purple-soft);color:var(--purple);border:none;padding:10px;border-radius:10px;font-size:12px;">💬 Message</button>
+        <button onclick="toast('Access settings...')" class="btn-sm" style="background:var(--bg);color:var(--gray);border:none;padding:10px;border-radius:10px;font-size:12px;">⚙️ Settings</button>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-header">
+        <div class="avatar avatar-purple">OA</div>
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:700;color:var(--dark);">Omar Adel</div>
+          <div style="font-size:12px;color:var(--gray);">Home Nurse · View only</div>
+        </div>
+        <span class="pill pill-orange" style="font-size:10px;">Pending</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button onclick="toast('Reminder sent!')" class="btn-sm" style="background:rgba(255,140,66,.1);color:var(--orange);border:none;padding:10px;border-radius:10px;font-size:12px;">📲 Resend</button>
+        <button onclick="toast('Invitation cancelled')" class="btn-sm" style="background:var(--bg);color:var(--gray);border:none;padding:10px;border-radius:10px;font-size:12px;">✕ Cancel</button>
+      </div>
+    </div>
+    <button class="btn-outline" style="margin-top:6px;" onclick="goTo('s-add-caregiver')">+ Invite New Caregiver</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ CAREGIVER CHAT ══ -->
+<div class="screen" id="s-caregiver-chat">
+<div class="sc" style="height:100%;display:flex;flex-direction:column;">
+  <div class="top-bar" style="position:relative;">
+    <button class="back-btn" onclick="goBack()">←</button>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="avatar avatar-teal" style="width:36px;height:36px;font-size:14px;">SM</div>
+      <div><div style="font-size:14px;font-weight:700;color:var(--dark);">Sara Mahmoud</div><div style="font-size:11px;color:var(--green);">● Online</div></div>
+    </div>
+    <div class="top-action" style="font-size:18px;">📞</div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:14px 18px;background:var(--bg);display:flex;flex-direction:column;gap:10px;">
+    <!-- Messages -->
+    <div style="display:flex;justify-content:flex-start;gap:8px;">
+      <div class="avatar avatar-teal" style="width:30px;height:30px;font-size:12px;flex-shrink:0;">SM</div>
+      <div style="background:white;border-radius:0 14px 14px 14px;padding:10px 14px;max-width:240px;box-shadow:var(--shadow);">
+        <div style="font-size:13px;color:var(--dark);">Hi Ahmed! Did you take your morning Metformin? 😊</div>
+        <div style="font-size:10px;color:var(--gray);margin-top:5px;">8:45 AM</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;">
+      <div style="background:var(--purple);border-radius:14px 0 14px 14px;padding:10px 14px;max-width:240px;">
+        <div style="font-size:13px;color:white;">Not yet, just about to! Thanks for the reminder 🙏</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.6);margin-top:5px;text-align:right;">9:02 AM ✓✓</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-start;gap:8px;">
+      <div class="avatar avatar-teal" style="width:30px;height:30px;font-size:12px;flex-shrink:0;">SM</div>
+      <div style="background:white;border-radius:0 14px 14px 14px;padding:10px 14px;max-width:240px;box-shadow:var(--shadow);">
+        <div style="font-size:13px;color:var(--dark);">I can see your today's progress — 2 of 4 taken. Great job! 💪</div>
+        <div style="font-size:10px;color:var(--gray);margin-top:5px;">9:05 AM</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:14px;padding:12px;box-shadow:var(--shadow);">
+      <div style="font-size:11px;color:var(--gray);margin-bottom:8px;">📊 Medication Status Shared</div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;">
+        <span style="color:var(--dark);font-weight:600;">Metformin 500mg</span>
+        <span class="pill-orange pill" style="font-size:10px;">Due Now</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:6px;">
+        <span style="color:var(--dark);font-weight:600;">Aspirin 100mg</span>
+        <span class="pill-green pill" style="font-size:10px;">✓ Taken</span>
+      </div>
+    </div>
+  </div>
+  <!-- Input -->
+  <div style="padding:10px 18px 24px;background:white;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;">
+    <input class="inp" style="flex:1;" placeholder="Type a message..." value="">
+    <button onclick="toast('Message sent!')" style="width:40px;height:40px;border-radius:50%;background:var(--purple);border:none;color:white;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;">→</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ HEALTH ══ -->
+<div class="screen" id="s-health">
+<div class="sc-gray">
+  <div class="top-bar gray"><button class="back-btn" onclick="goBack()">←</button><span class="top-title">Health</span><div class="top-action">📊</div></div>
+  <div style="padding:12px 18px;">
+    <!-- Toggle BP/Sugar -->
+    <div style="display:flex;gap:10px;margin-bottom:14px;">
+      <button style="flex:1;padding:10px;background:var(--purple);color:white;border:none;border-radius:12px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;">Blood Pressure</button>
+      <button style="flex:1;padding:10px;background:var(--bg);color:var(--gray);border:none;border-radius:12px;font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;">Blood Sugar</button>
+    </div>
+    <!-- Today reading -->
+    <div style="background:var(--white);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <div style="font-size:11px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:.05em;">LATEST READING</div>
+          <div style="font-size:10px;color:var(--gray);">Today, 8:30 AM</div>
+        </div>
+        <span class="pill pill-green">Normal</span>
+      </div>
+      <div style="font-size:40px;font-weight:800;color:var(--dark);margin:10px 0 4px;">98 <span style="font-size:14px;color:var(--gray);font-weight:400;">mg/dL</span></div>
+    </div>
+    <!-- Log reading -->
+    <div style="background:var(--white);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px;">
+      <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:12px;">Log New Reading</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div class="field" style="margin:0;"><label>Systolic</label><input class="inp" placeholder="120" type="number"></div>
+        <div class="field" style="margin:0;"><label>Diastolic</label><input class="inp" placeholder="80" type="number"></div>
+      </div>
+      <button class="btn-main" onclick="toast('📊 Reading saved!')" style="font-size:13px;padding:13px;">Save Reading</button>
+    </div>
+    <!-- History -->
+    <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:10px;">Recent History <span style="font-size:12px;font-weight:400;color:var(--purple);cursor:pointer;float:right;">View All</span></div>
+    <div class="reading-card" style="border-left-color:var(--green);">
+      <div><div style="font-size:11px;color:var(--gray);">Today 8:30 AM</div><div class="reading-val">145<span class="reading-unit">/95</span></div></div>
+      <span class="reading-status" style="color:var(--orange);">High</span>
+    </div>
+    <div class="reading-card">
+      <div><div style="font-size:11px;color:var(--gray);">Yesterday 9:00 AM</div><div class="reading-val">118<span class="reading-unit">/78</span></div></div>
+      <span class="reading-status" style="color:var(--green);">Normal</span>
+    </div>
+    <div class="reading-card" style="border-left-color:var(--green);margin-bottom:80px;">
+      <div><div style="font-size:11px;color:var(--gray);">Apr 23 · 8:45 AM</div><div class="reading-val">121<span class="reading-unit">/80</span></div></div>
+      <span class="reading-status" style="color:var(--green);">Normal</span>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-tab" onclick="goTo('s-home')"><div class="nav-icon">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-tab" onclick="goTo('s-meds')"><div class="nav-icon">💊</div><div class="nav-lbl">Meds</div></div>
+    <div class="nav-tab" onclick="goTo('s-schedule')"><div class="nav-icon">📅</div><div class="nav-lbl">Schedule</div></div>
+    <div class="nav-tab" onclick="goTo('s-suggestions')"><div class="nav-icon">💡</div><div class="nav-lbl">Suggest</div></div>
+    <div class="nav-tab" onclick="goTo('s-settings')"><div class="nav-icon">⚙️</div><div class="nav-lbl">Settings</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ SETTINGS ══ -->
+<div class="screen" id="s-settings">
+<div class="sc-gray">
+  <div class="top-bar gray"><div></div><span class="top-title">Settings</span><div></div></div>
+  <!-- Profile -->
+  <div style="padding:12px 18px 10px;background:var(--white);border-bottom:1px solid var(--border);">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="avatar avatar-purple" style="width:56px;height:56px;font-size:20px;">AH</div>
+      <div style="flex:1;"><div style="font-size:16px;font-weight:700;color:var(--dark);">Ahmed Hassan</div><div style="font-size:12px;color:var(--gray);">ahmed@email.com</div></div>
+      <div style="font-size:18px;cursor:pointer;" onclick="goTo('s-profile')">✏️</div>
+    </div>
+  </div>
+  <!-- Account -->
+  <div style="margin-top:10px;background:var(--white);">
+    <div class="sect" style="padding:10px 18px 6px;">ACCOUNT SETTINGS</div>
+    <div class="setting-row" onclick="goTo('s-profile')"><div class="setting-left"><div class="setting-ico" style="background:rgba(123,94,167,.08);">👤</div><span class="setting-lbl">Personal Information</span></div><span class="chevron">›</span></div>
+    <div class="setting-row" onclick="toast('Medication settings...')"><div class="setting-left"><div class="setting-ico" style="background:rgba(0,191,166,.08);">💊</div><span class="setting-lbl">Medication Information</span></div><span class="chevron">›</span></div>
+    <div class="setting-row" onclick="goTo('s-caregiver-list')"><div class="setting-left"><div class="setting-ico" style="background:rgba(46,213,115,.08);">👥</div><span class="setting-lbl">Caregivers</span></div><span class="chevron">›</span></div>
+  </div>
+  <!-- Preferences -->
+  <div style="margin-top:10px;background:var(--white);">
+    <div class="sect" style="padding:10px 18px 6px;">PREFERENCES</div>
+    <div class="setting-row"><div class="setting-left"><div class="setting-ico" style="background:rgba(255,71,87,.08);">🔔</div><span class="setting-lbl">Notifications</span></div><div class="toggle"></div></div>
+    <div class="setting-row" onclick="goTo('s-lang')"><div class="setting-left"><div class="setting-ico" style="background:rgba(123,94,167,.08);">🌐</div><span class="setting-lbl">Language</span></div><div style="display:flex;align-items:center;gap:6px;"><span class="setting-val">Arabic</span><span class="chevron">›</span></div></div>
+    <div class="setting-row"><div class="setting-left"><div class="setting-ico" style="background:rgba(255,140,66,.08);">♿</div><span class="setting-lbl">Accessibility</span></div><span class="chevron">›</span></div>
+    <div class="setting-row"><div class="setting-left"><div class="setting-ico" style="background:var(--bg);">🔒</div><span class="setting-lbl">Privacy Settings</span></div><span class="chevron">›</span></div>
+    <div class="setting-row"><div class="setting-left"><div class="setting-ico" style="background:var(--bg);">🔐</div><span class="setting-lbl">Two-Factor Authentication</span></div><div class="toggle off"></div></div>
+  </div>
+  <!-- Support -->
+  <div style="margin-top:10px;background:var(--white);">
+    <div class="sect" style="padding:10px 18px 6px;">SUPPORT</div>
+    <div class="setting-row" onclick="toast('Help & FAQ...')"><div class="setting-left"><div class="setting-ico" style="background:var(--bg);">❓</div><span class="setting-lbl">Help & FAQ</span></div><span class="chevron">›</span></div>
+    <div class="setting-row" onclick="toast('Contact support...')"><div class="setting-left"><div class="setting-ico" style="background:var(--bg);">💬</div><span class="setting-lbl">Contact Support</span></div><span class="chevron">›</span></div>
+    <div class="setting-row" onclick="toast('Terms...')"><div class="setting-left"><div class="setting-ico" style="background:var(--bg);">📄</div><span class="setting-lbl">Terms & Privacy Policy</span></div><span class="chevron">›</span></div>
+  </div>
+  <div style="padding:16px 18px 32px;margin-top:10px;">
+    <button onclick="toast('Are you sure?');setTimeout(()=>goTo('s-splash'),1200)" style="width:100%;padding:14px;background:rgba(255,71,87,.08);border:1.5px solid rgba(255,71,87,.25);border-radius:14px;color:var(--red);font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;">⬅ Log Out</button>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-tab" onclick="goTo('s-home')"><div class="nav-icon">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-tab" onclick="goTo('s-meds')"><div class="nav-icon">💊</div><div class="nav-lbl">Meds</div></div>
+    <div class="nav-tab" onclick="goTo('s-schedule')"><div class="nav-icon">📅</div><div class="nav-lbl">Schedule</div></div>
+    <div class="nav-tab" onclick="goTo('s-suggestions')"><div class="nav-icon">💡</div><div class="nav-lbl">Suggest</div></div>
+    <div class="nav-tab active" onclick="goTo('s-settings')"><div class="nav-icon">⚙️</div><div class="nav-lbl">Settings</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ ALARM ══ -->
+<div class="screen" id="s-alarm">
+<div class="sc-dark" style="background:linear-gradient(160deg,#12062A,#0D0D1A);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:70px 24px 44px;text-align:center;">
+  <div style="width:100%;">
+    <div style="font-size:48px;font-weight:800;color:white;letter-spacing:-.03em;line-height:1;">9:00</div>
+    <div style="font-size:14px;color:rgba(255,255,255,.45);margin-top:4px;">AM · Friday, April 25</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.35);margin-top:6px;letter-spacing:.1em;text-transform:uppercase;">Medication Reminder</div>
+  </div>
+  <div style="text-align:center;">
+    <div style="position:relative;width:110px;height:110px;margin:0 auto 20px;">
+      <div class="alarm-ripple"></div>
+      <div style="position:relative;z-index:1;width:110px;height:110px;border-radius:32px;background:linear-gradient(135deg,var(--purple),var(--purple-light));display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 20px 60px rgba(123,94,167,.5);animation:alarmPulse 2s ease-in-out infinite;">💊</div>
+    </div>
+    <div style="font-size:26px;font-weight:800;color:white;">Metformin</div>
+    <div style="font-size:15px;color:rgba(255,255,255,.55);margin-top:6px;">500mg · Take with food</div>
+    <div style="margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:7px 18px;">
+      <span style="font-size:12px;color:rgba(255,255,255,.5);">Prescribed by</span>
+      <span style="font-size:12px;color:white;font-weight:600;">Dr. Mohamed Ali</span>
+    </div>
+  </div>
+  <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+    <button onclick="toast('✅ Metformin marked as taken!');goTo('s-home')" style="width:100%;padding:17px;background:linear-gradient(135deg,var(--purple),var(--purple-light));color:white;border:none;border-radius:16px;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(123,94,167,.4);">✓ Mark as Taken</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button onclick="toast('Snoozed 10 minutes');goTo('s-home')" style="padding:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:rgba(255,255,255,.8);font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;">⏰ Snooze 10m</button>
+      <button onclick="toast('Dose skipped');goTo('s-home')" style="padding:13px;background:rgba(255,71,87,.1);border:1px solid rgba(255,71,87,.2);border-radius:14px;color:#ff6b7a;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;">✕ Skip Dose</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ REMINDER DETAIL ══ -->
+<div class="screen" id="s-reminder">
+<div class="sc">
+  <div class="top-bar"><button class="back-btn" onclick="goBack()">←</button><span class="top-title">Metformin</span><div class="top-action" style="font-size:18px;" onclick="toast('Edit reminder')">✏️</div></div>
+  <div style="padding:16px 18px;">
+    <div style="font-size:13px;color:var(--gray);margin-bottom:6px;">Time to Take your Medicine</div>
+    <div class="card" style="display:flex;gap:14px;align-items:center;margin-bottom:14px;">
+      <div style="width:52px;height:52px;border-radius:16px;background:var(--purple-soft);display:flex;align-items:center;justify-content:center;font-size:24px;">💊</div>
+      <div>
+        <div style="font-size:16px;font-weight:700;color:var(--dark);">Metformin</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:3px;">Dosage · 500mg &nbsp;|&nbsp; Frequency · Daily twice</div>
+        <div style="font-size:12px;color:var(--gray);margin-top:2px;">Category · Diabetes</div>
+      </div>
+    </div>
+    <!-- Timer visual -->
+    <div style="background:linear-gradient(135deg,rgba(123,94,167,.08),rgba(0,191,166,.05));border:1px solid var(--purple-border);border-radius:16px;padding:20px;text-align:center;margin-bottom:14px;">
+      <div style="font-size:13px;color:var(--gray);margin-bottom:8px;">Medicine Time</div>
+      <div style="font-size:36px;font-weight:800;color:var(--purple);">9:00 AM</div>
+      <div style="font-size:12px;color:var(--gray);margin-top:4px;">Friday, April 25, 2025</div>
+    </div>
+    <div class="card-border" style="margin-bottom:14px;">
+      <div style="font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">Instructions</div>
+      <div style="font-size:13px;color:var(--dark);line-height:1.8;">✓ Take with food or after meals<br>✓ Drink plenty of water<br>! Do not skip without consulting doctor</div>
+    </div>
+    <div class="card-border" style="margin-bottom:60px;">
+      <div style="font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">This Week</div>
+      <div class="week-row">
+        <div class="week-day"><div class="week-lbl">Mo</div><div class="week-circle week-done">✓</div></div>
+        <div class="week-day"><div class="week-lbl">Tu</div><div class="week-circle week-done">✓</div></div>
+        <div class="week-day"><div class="week-lbl">We</div><div class="week-circle week-done">✓</div></div>
+        <div class="week-day"><div class="week-lbl">Th</div><div class="week-circle week-done">✓</div></div>
+        <div class="week-day"><div class="week-lbl">Fr</div><div class="week-circle week-today">⏰</div></div>
+        <div class="week-day"><div class="week-lbl">Sa</div><div class="week-circle week-upcoming"></div></div>
+        <div class="week-day"><div class="week-lbl">Su</div><div class="week-circle week-upcoming"></div></div>
+      </div>
+    </div>
+    <div style="position:sticky;bottom:0;background:white;padding:12px 0 24px;">
+      <button class="btn-main" onclick="toast('✅ Metformin marked as taken!');goTo('s-home')">Mark as Taken Now</button>
+    </div>
+  </div>
+</div>
+</div>
+
+    </div><!-- /screens -->
+
+    <!-- TOAST -->
+    <div id="toast-el" style="position:absolute;top:64px;left:50%;transform:translateX(-50%) translateY(-10px);background:rgba(26,26,46,.92);color:white;padding:9px 18px;border-radius:100px;font-size:12px;font-weight:500;z-index:2000;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;backdrop-filter:blur(10px);"></div>
+
+  </div><!-- /phone-screen -->
+</div><!-- /phone-wrap -->
+
+<!-- QUICK NAV -->
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:440px;margin-top:20px;">
+  <div style="width:100%;text-align:center;color:rgba(255,255,255,.3);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;">Quick Navigate</div>
+  <button onclick="goTo('s-splash')" class="qbtn">Splash</button>
+  <button onclick="goTo('s-lang')" class="qbtn">Language</button>
+  <button onclick="goTo('s-onboard1')" class="qbtn">Onboarding</button>
+  <button onclick="goTo('s-login')" class="qbtn">Login</button>
+  <button onclick="goTo('s-role')" class="qbtn">Role</button>
+  <button onclick="goTo('s-profile')" class="qbtn">Profile</button>
+  <button onclick="goTo('s-home')" class="qbtn" style="background:rgba(123,94,167,.4);border-color:rgba(123,94,167,.6);color:white;">🏠 Home</button>
+  <button onclick="goTo('s-meds')" class="qbtn">Medications</button>
+  <button onclick="goTo('s-medinfo')" class="qbtn">Med Info</button>
+  <button onclick="goTo('s-addmed')" class="qbtn">Add Med</button>
+  <button onclick="goTo('s-schedule')" class="qbtn">Schedule</button>
+  <button onclick="goTo('s-suggestions')" class="qbtn">Suggestions</button>
+  <button onclick="goTo('s-add-caregiver')" class="qbtn" style="background:rgba(0,191,166,.25);border-color:rgba(0,191,166,.4);color:rgba(255,255,255,.9);">+ Caregiver</button>
+  <button onclick="goTo('s-caregiver-list')" class="qbtn">Caregiver List</button>
+  <button onclick="goTo('s-caregiver-chat')" class="qbtn">Chat</button>
+  <button onclick="goTo('s-health')" class="qbtn">Health</button>
+  <button onclick="goTo('s-notif')" class="qbtn">Notifications</button>
+  <button onclick="goTo('s-alarm')" class="qbtn" style="background:rgba(255,71,87,.25);border-color:rgba(255,71,87,.4);color:rgba(255,255,255,.9);">🔔 Alarm</button>
+  <button onclick="goTo('s-reminder')" class="qbtn">Reminder</button>
+  <button onclick="goTo('s-settings')" class="qbtn">Settings</button>
+</div>
+<div style="color:rgba(255,255,255,.18);font-size:10px;text-align:center;margin-top:12px;">Designed by Hisham Diab · OneraQ Care · 2025</div>
+
+<style>
+.qbtn{padding:7px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:100px;color:rgba(255,255,255,.6);font-size:11px;cursor:pointer;font-family:var(--font);transition:all .2s;}
+.qbtn:hover{background:rgba(123,94,167,.25);border-color:rgba(123,94,167,.4);color:rgba(255,255,255,.9);}
+@keyframes splashLoad{from{width:0;}to{width:100%;}}
+</style>
+
+<script>
+let cur='s-splash',hist=[];
+const names={'s-splash':'Splash','s-lang':'Select Language','s-onboard1':'Onboarding 1/4','s-onboard2':'Onboarding 2/4','s-onboard3':'Onboarding 3/4','s-onboard4':'Onboarding 4/4','s-login':'Login','s-signup':'Create Account','s-verify':'Verify Account','s-role':'Select Role','s-profile':'Complete Profile','s-permissions':'App Permissions','s-home':'Home Dashboard','s-meds':'My Medications','s-medinfo':'Medication Info','s-addmed':'Add Medication','s-schedule':'Schedule','s-notif':'Notifications','s-suggestions':'Suggestions','s-add-caregiver':'Add Caregiver','s-caregiver-list':'My Caregivers','s-caregiver-chat':'Caregiver Chat','s-health':'Health Dashboard','s-settings':'Settings','s-alarm':'Alarm Screen','s-reminder':'Reminder Detail'};
+function goTo(id,back=false){
+  if(id===cur)return;
+  const p=document.getElementById(cur),n=document.getElementById(id);
+  if(!n)return;
+  if(!back)hist.push(cur);
+  p.classList.remove('active');
+  n.classList.toggle('back',back);
+  n.classList.add('active');
+  n.scrollTop=0;
+  cur=id;
+  const sb=document.getElementById('statusBar');
+  const dark=['s-splash','s-alarm'];
+  sb.style.color=dark.includes(id)?'white':'var(--dark)';
+  setTimeout(()=>n.classList.remove('back'),300);
+}
+function goBack(){if(hist.length>0){const p=hist.pop();goTo(p,true);}}
+function selectRole(el){document.querySelectorAll('.role-card').forEach(c=>c.style.borderColor='var(--border)');el.style.borderColor='var(--purple)';}
+function selectLang(el){document.querySelectorAll('.lang-item').forEach(i=>i.classList.remove('selected'));el.classList.add('selected');}
+function selectPerm(el){document.querySelectorAll('[onclick^="selectPerm"]').forEach(i=>{i.style.borderColor='var(--border)';i.style.background='white';i.querySelector('div').style.color='var(--dark)';});el.style.borderColor='var(--purple)';el.style.background='var(--purple-soft)';}
+let tt;
+function toast(msg){const el=document.getElementById('toast-el');el.textContent=msg;el.style.opacity='1';el.style.transform='translateX(-50%) translateY(0)';clearTimeout(tt);tt=setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(-50%) translateY(-10px)';},2200);}
+function updateClock(){const n=new Date(),h=n.getHours().toString().padStart(2,'0'),m=n.getMinutes().toString().padStart(2,'0');document.getElementById('clock').textContent=h+':'+m;}
+updateClock();setInterval(updateClock,30000);
+setTimeout(()=>{if(cur==='s-splash')goTo('s-lang');},2800);
+</script>
+</body>
+</html>
